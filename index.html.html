@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Sustentabilidade — Foster</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+    .header {
+      padding: 1.75rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .header img {
+      height: 80px;
+      width: auto;
+    }
+
+    /* WRAPPER */
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: #e6f4ee;
+      color: #1a7a45;
+      margin-bottom: 1rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #111111;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 15px;
+      color: #555555;
+      line-height: 1.7;
+      max-width: 640px;
+    }
+
+    /* IMPACT CARDS */
+    .impact {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .imp-card {
+      background: #111111;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .imp-card .num {
+      font-size: 16px;
+      font-weight: 600;
+      color: #c0001e;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .imp-card .lbl {
+      font-size: 13px;
+      color: #cccccc;
+      line-height: 1.5;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .section h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 1rem;
+    }
+    .section p {
+      font-size: 15px;
+      color: #555555;
+      line-height: 1.7;
+    }
+
+    /* TEAM */
+    .team {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .team h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 1.5rem;
+    }
+    .profile {
+      background: #f9f9f9;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 1.25rem;
+    }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .avatar-cj { background: #ede9fe; color: #5b21b6; }
+    .avatar-vr { background: #fef3c7; color: #92400e; }
+
+    .profile-head .info h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      color: #555555;
+    }
+    .profile-body {
+      font-size: 14px;
+      color: #555555;
+      line-height: 1.7;
+    }
+    .rl-block {
+      background: #f0f0f0;
+      border-left: 3px solid #c0001e;
+      border-radius: 0 6px 6px 0;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .rl-block .rl-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #c0001e;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin-bottom: 8px;
+    }
+    .rl-block p, .rl-list {
+      font-size: 13px;
+      color: #444444;
+      line-height: 1.6;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #e0eaff;
+      color: #1e40af;
+    }
+    .badge.g {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* CTA */
+    .cta {
+      border-radius: 12px;
+      background: #111111;
+      padding: 2.5rem 2rem;
+      margin: 2.5rem 0;
+      text-align: center;
+    }
+    .cta-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #c0001e;
+      margin-bottom: .75rem;
+    }
+    .cta h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: .75rem;
+      line-height: 1.4;
+    }
+    .cta p {
+      font-size: 14px;
+      color: #999999;
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+    .cta-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 6px;
+      background: #c0001e;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      letter-spacing: .02em;
+      transition: background .2s;
+    }
+    .cta-btn:hover { background: #a0001a; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .impact { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 22px; }
+      .wrapper { padding: 0 1.25rem; }
+      .header { padding: 1rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <img src="data:image/jpeg;base64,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" alt="Foster WPP Company">
+  </div>
+
+  <div class="wrapper">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="tag">Relatório de Sustentabilidade</div>
+      <h1>Transparência que constrói confiança — e fortalece a reputação do seu hospital</h1>
+      <p>Um relatório anual de sustentabilidade comunica com clareza o impacto social, ambiental e de governança da sua instituição para pacientes, médicos, operadoras e investidores. Mais do que um documento, é um instrumento estratégico de posicionamento de marca.</p>
+    </div>
+
+    <!-- IMPACT -->
+    <div class="impact">
+      <div class="imp-card">
+        <div class="num">Produção de Relatório de Sustentabilidade</div>
+        <div class="lbl">+10 relatórios entregues na área da saúde</div>
+      </div>
+      <div class="imp-card">
+        <div class="num">Gestão Hospitalar &amp; Branding</div>
+        <div class="lbl">experiência de ponta a ponta dentro da instituição</div>
+      </div>
+      <div class="imp-card">
+        <div class="num">25+ anos</div>
+        <div class="lbl">de atuação na área da saúde</div>
+      </div>
+    </div>
+
+    <!-- O QUE ENTREGAMOS -->
+    <div class="section">
+      <h2>O que entregamos</h2>
+      <p>Conduzimos todo o processo: levantamento e consolidação de indicadores, entrevistas com médicos, equipe assistencial e áreas administrativas, redação, edição, revisão final e produção do design — em alinhamento contínuo com as diretrizes de design e tom de voz da marca. A entrega é um relatório completo, em prazo e com a profundidade que um hospital de referência exige.</p>
+    </div>
+
+    <!-- LÍDERES DE EQUIPE -->
+    <div class="team">
+      <h2>Lideranças de nossas equipes</h2>
+
+      <!-- Claudete -->
+      <div class="profile">
+        <div class="profile-head">
+          <div class="avatar avatar-cj">CJ</div>
+          <div class="info">
+            <h3>Claudete Cardenette Jensen</h3>
+            <div class="chips">
+              <span class="chip">Condução de produção de Relatórios na saúde</span>
+              <span class="chip">Gestão hospitalar &amp; branding</span>
+              <span class="chip">25+ anos na saúde</span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-body">
+          <div class="rl-block">
+            <div class="rl-title">Relatórios de sustentabilidade</div>
+            <p>Hospital Alemão Oswaldo Cruz — liderou a estratégia de conteúdo e a governança do processo: alinhamento de indicadores com as áreas médica, assistencial e administrativa, e interface com a agência responsável pelo projeto.</p>
+          </div>
+          Administradora com pós-graduação em Marketing de Serviços (ESPM) e 25 anos de carreira, sendo 15 como Gestora de Comunicação e Marketing no Hospital Alemão Oswaldo Cruz. Sua vivência dentro da instituição é um diferencial estratégico: conhece os fluxos internos, as lideranças e a linguagem de cada área, o que garante agilidade e profundidade na apuração do relatório. Liderou processos de rebranding, campanhas digitais, pesquisas de reputação e grandes eventos corporativos. Atuou também em projetos de comunicação digital para Einstein e AFIP.
+          <div class="badge-row">
+            <span class="badge">Hospital Alemão Oswaldo Cruz</span>
+            <span class="badge">Einstein</span>
+            <span class="badge">AFIP</span>
+            <span class="badge g">MBA em IA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vera -->
+      <div class="profile">
+        <div class="profile-head">
+          <div class="avatar avatar-vr">VR</div>
+          <div class="info">
+            <h3>Vera Ligia Rangel</h3>
+            <div class="chips">
+              <span class="chip">+10 relatórios na saúde</span>
+              <span class="chip">Jornalismo &amp; edição</span>
+              <span class="chip">30+ anos de carreira</span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-body">
+          <div class="rl-block">
+            <div class="rl-title">Relatórios de sustentabilidade — 10 no total, 9 na área da saúde</div>
+            <div class="rl-list">
+              Hospital A.C. Camargo · RD Saúde · Odontoprev · Localiza · Hospital Pequeno Príncipe · Hospital Alemão Oswaldo Cruz · BP Beneficência Portuguesa · Hapvida
+            </div>
+          </div>
+          Jornalista com MBA em Gestão de Negócios e mais de 30 anos de carreira nos maiores grupos editoriais do Brasil — Grupo Globo, Editora Abril, Editora Símbolo e O Estado de São Paulo. Editora-Chefe de Produtos Customizados da Editora Globo, onde assinou publicações para marcas da área da saúde como Amil (One Health), Bodytech e Dasa. Diretora do Grupo Meu Nenê (25 publicações anuais sobre saúde, nutrição e puericultura). Autora e editora de 10 livros, dois deles na área da saúde — incluindo obra escrita em parceria com neurologista do Hospital das Clínicas de São Paulo.
+          <div class="badge-row">
+            <span class="badge">Editora Globo</span>
+            <span class="badge">Editora Abril</span>
+            <span class="badge">Amil · Dasa · Bodytech</span>
+            <span class="badge g">2 Prêmios Abril — saúde</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <div class="cta-label">Foster · WPP Group</div>
+      <h2>Pronta para iniciar o relatório do Hospital Edmundo Vasconcelos</h2>
+      <p>Entre em contato para alinhar escopo, cronograma e próximos passos.</p>
+      <a class="cta-btn" href="mailto:Elaine.coimbra@foster.com.br?subject=Relatório de Sustentabilidade — Hospital Edmundo Vasconcelos&body=Olá, Elaine! Gostaria de conversar sobre o relatório de sustentabilidade do Hospital Edmundo Vasconcelos. Podemos alinhar escopo, cronograma e próximos passos?">
+        Falar com a Foster →
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>
